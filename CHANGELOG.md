@@ -13,3 +13,5 @@ loading rules as the Bear & Moose Minimal Mistakes fork.
 
 Added the project skill pins and a release script that checks the reviewed
 commit before publishing the theme and its annotated version tag.
+
+This is the initial commit, but not literally.
