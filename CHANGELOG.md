@@ -1,0 +1,15 @@
+# Changelog
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-21
+
+### Summary
+
+Added the Bear & Moose Jekyll layout with a mountain masthead, responsive
+author sidebar, translated page links and sunset footer. The theme bundles
+MyCount at `assets/js/mycount.js` and uses the same configuration and
+loading rules as the Bear & Moose Minimal Mistakes fork.
+
+Added the project skill pins and a release script that checks the reviewed
+commit before publishing the theme and its annotated version tag.

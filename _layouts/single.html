@@ -1,0 +1,59 @@
+{% assign lang = page.lang | default: 'en' %}
+{% assign profile = site.author.translations[lang] %}
+{% assign home = profile.home | default: '/' %}
+{% assign links = profile.links | default: site.author.links %}
+<!doctype html>
+<html lang="{{ lang | escape }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title != site.title %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
+  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <link rel="stylesheet" href="{{ '/assets/bmtheme.css' | relative_url }}">
+  <link rel="icon" href="{{ site.logo | relative_url }}">
+  {% include mycount.html %}
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <a class="brand" href="{{ home | relative_url }}">
+      <img src="{{ site.logo | relative_url }}" alt="">
+      <span>
+        <strong>{{ site.title | escape }}</strong>
+        {{ site.subtitle | escape }}
+      </span>
+    </a>
+    {% if site.multilingual.enabled and page.translation_key %}
+      {% assign versions = site.pages | where: 'translation_key', page.translation_key | sort: 'lang' %}
+      {% if versions.size > 1 %}
+      <nav aria-label="Language">
+        {% for version in versions %}
+        <a href="{{ version.url | relative_url }}" lang="{{ version.lang }}" hreflang="{{ version.lang }}"
+           {% if page.url == version.url %}aria-current="page"{% endif %}>{{ version.language_name | escape }}</a>
+        {% endfor %}
+      </nav>
+      {% endif %}
+    {% endif %}
+  </header>
+
+  <div class="columns">
+    <main id="content">
+      <h1{% if page.title == site.title %} class="visually-hidden"{% endif %}>{{ page.title | escape }}</h1>
+      {{ content }}
+    </main>
+    <aside>
+      <strong>{{ profile.name | default: site.author.name | escape }}</strong>
+      <div>{{ profile.bio | default: site.author.bio | escape }}</div>
+      <ul>
+        <li>{{ profile.location | default: site.author.location | escape }}</li>
+        {% if site.author.email %}<li><a href="mailto:{{ site.author.email | escape }}">Email</a></li>{% endif %}
+        {% for link in links %}
+          {% if link.url %}<li><a href="{{ link.url | escape }}">{{ link.label | escape }}</a></li>{% endif %}
+        {% endfor %}
+      </ul>
+    </aside>
+  </div>
+
+  <footer>© {{ site.time | date: '%Y' }} <a href="{{ home | relative_url }}">{{ site.title | escape }}</a></footer>
+</body>
+</html>
