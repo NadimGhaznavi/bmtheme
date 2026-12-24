@@ -1,0 +1,8 @@
+{% assign terms = '' | split: ',' %}
+{% for term in include.entry[include.kind] %}
+  {% assign terms = terms | push: term %}
+{% endfor %}
+{% if include.kind == 'categories' and include.entry.category %}
+  {% assign terms = terms | push: include.entry.category %}
+{% endif %}
+{% assign terms = terms | uniq %}
