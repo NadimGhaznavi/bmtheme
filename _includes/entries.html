@@ -1,0 +1,21 @@
+{% comment %}Page dates can be strings while post dates are Time objects. Sort by a common key.{% endcomment %}
+{% assign lang = page.lang | default: 'en' %}
+{% assign candidates = site.posts | concat: site.pages %}
+{% if page.layout == 'home' and paginator.posts %}
+  {% assign candidates = paginator.posts %}
+{% endif %}
+{% assign order = '' | split: ',' %}
+{% for item in candidates %}
+  {% assign item_lang = item.lang | default: 'en' %}
+  {% if item_lang != lang or item.hidden or item.published == false or item.date == nil %}{% continue %}{% endif %}
+  {% unless item.collection == 'posts' or item.layout == 'article' %}{% continue %}{% endunless %}
+  {% if item.layout == 'home' or item.layout == 'tags' or item.layout == 'categories' %}{% continue %}{% endif %}
+  {% assign key = item.date | date: '%Y%m%d%H%M%S' | append: ':' | append: forloop.index0 %}
+  {% assign order = order | push: key %}
+{% endfor %}
+{% assign order = order | sort | reverse %}
+{% assign entries = '' | split: ',' %}
+{% for key in order %}
+  {% assign idx = key | split: ':' | last | plus: 0 %}
+  {% assign entries = entries | push: candidates[idx] %}
+{% endfor %}

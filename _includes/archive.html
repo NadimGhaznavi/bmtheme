@@ -1,0 +1,29 @@
+{% assign translations = site.data.taxonomy_translations[lang][include.kind] %}
+{% assign all_terms = '' | split: ',' %}
+{% for entry in entries %}
+  {% include terms.html entry=entry kind=include.kind %}
+  {% assign all_terms = all_terms | concat: terms %}
+{% endfor %}
+{% assign unique_terms = all_terms | uniq | sort %}
+{% capture sections %}
+  {% for term_name in unique_terms %}
+    {% assign anchor = term_name | slugify %}
+    {% assign label = translations[term_name] | default: term_name | escape %}
+    <section id="{{ anchor }}">
+      <h2>{{ label }}</h2>
+      <ul>
+        {% assign count = 0 %}
+        {% for entry in entries %}
+          {% include terms.html entry=entry kind=include.kind %}
+          {% if terms contains term_name %}
+            {% assign count = count | plus: 1 %}
+            <li><a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a></li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </section>
+    {% capture term_links %}{{ term_links }}<a href="#{{ anchor }}">{{ label }} <small>({{ count }})</small></a>{% endcapture %}
+  {% endfor %}
+{% endcapture %}
+<div class="chips">{{ term_links }}</div>
+{{ sections }}

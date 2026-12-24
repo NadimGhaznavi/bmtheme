@@ -1,0 +1,57 @@
+---
+layout: single
+---
+{% include locale.html %}
+<p class="published"><time datetime="{{ page.date | date_to_xmlschema }}">{% include date.html value=page.date %}</time>
+{% if page.last_modified_at %} · {{ labels[3] }} <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{% include date.html value=page.last_modified_at %}</time>{% endif %}</p>
+{% include toc.html %}
+{{ content }}
+{% assign kinds = 'tags,categories' | split: ',' %}
+{% for kind in kinds %}
+  {% assign heading = labels[forloop.index] %}
+  {% assign archives = site.pages | where: 'layout', kind %}
+  {% for archive in archives %}
+    {% assign archive_lang = archive.lang | default: 'en' %}
+    {% if archive_lang != lang or archive.hidden or archive.published == false %}{% continue %}{% endif %}
+    {% include terms.html entry=page kind=kind %}
+    {% if terms.size > 0 %}
+      <h2>{{ heading }}</h2>
+      <div class="chips">
+        {% for term in terms %}
+          <a href="{{ archive.url | relative_url }}#{{ term | slugify }}">{{ site.data.taxonomy_translations[lang][kind][term] | default: term | escape }}</a>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% break %}
+  {% endfor %}
+{% endfor %}
+{% if page.share %}<a href="mailto:?subject={{ page.title | url_encode }}&amp;body={{ page.url | absolute_url | url_encode }}">{{ labels[7] }}</a>{% endif %}
+{% include entries.html %}
+{% for entry in entries %}
+  {% if entry.url != page.url %}{% continue %}{% endif %}
+  {% assign older = entries[forloop.index] %}
+  {% assign newer_idx = forloop.index0 | minus: 1 %}
+  {% unless forloop.first %}{% assign newer = entries[newer_idx] %}{% endunless %}
+  {% if older or newer %}
+    <nav class="articles">
+      {% if older %}<a rel="prev" href="{{ older.url | relative_url }}">{{ labels[4] }} · {{ older.title | escape }}</a>{% endif %}
+      {% if newer %}<a rel="next" href="{{ newer.url | relative_url }}">{{ labels[5] }} · {{ newer.title | escape }}</a>{% endif %}
+    </nav>
+  {% endif %}
+  {% break %}
+{% endfor %}
+{% if page.related %}
+  {% assign shown = 0 %}
+  {% for entry in entries %}
+    {% if entry.url == page.url %}{% continue %}{% endif %}
+    {% for tag in page.tags %}
+      {% if entry.tags contains tag %}
+        {% if shown == 0 %}<h2>{{ labels[6] }}</h2>{% endif %}
+        <p><a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a></p>
+        {% assign shown = shown | plus: 1 %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+    {% if shown == 3 %}{% break %}{% endif %}
+  {% endfor %}
+{% endif %}

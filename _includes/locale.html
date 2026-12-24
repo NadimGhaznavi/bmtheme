@@ -1,0 +1,20 @@
+{% assign lang = page.lang | default: 'en' %}
+{% case lang %}
+{% when 'es' %}
+  {% assign labels = 'Artículos recientes|Etiquetas|Categorías|Actualizado|Anterior|Siguiente|Artículos relacionados|Compartir|Contenido' %}
+  {% assign months = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre' %}
+{% when 'de' %}
+  {% assign labels = 'Neueste Beiträge|Schlagwörter|Kategorien|Aktualisiert|Zurück|Weiter|Ähnliche Beiträge|Teilen|Inhalt' %}
+  {% assign months = 'Januar Februar März April Mai Juni Juli August September Oktober November Dezember' %}
+{% when 'uk' %}
+  {% assign labels = 'Останні статті|Теги|Категорії|Оновлено|Назад|Далі|Схожі статті|Поділитися|Зміст' %}
+  {% assign months = 'січень лютий березень квітень травень червень липень серпень вересень жовтень листопад грудень' %}
+{% when 'zh-CN', 'zh' %}
+  {% assign labels = '最新文章|标签|分类|更新于|上一篇|下一篇|相关文章|分享|目录' %}
+  {% assign months = '1月 2月 3月 4月 5月 6月 7月 8月 9月 10月 11月 12月' %}
+{% else %}
+  {% assign labels = 'Recent posts|Tags|Categories|Updated|Previous|Next|Related articles|Share|Contents' %}
+  {% assign months = 'January February March April May June July August September October November December' %}
+{% endcase %}
+{% assign labels = labels | split: '|' %}
+{% assign months = months | split: ' ' %}

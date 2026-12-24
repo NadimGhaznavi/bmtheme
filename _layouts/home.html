@@ -1,0 +1,27 @@
+---
+layout: single
+---
+{% include locale.html %}
+{% include entries.html %}
+{{ content }}
+<h2>{{ labels[0] }}</h2>
+<div class="recent">
+  {% for entry in entries %}
+    {% assign period = entry.date | date: '%Y-%m' %}
+    {% if period != previous_month %}
+      <h3 class="month">{% include date.html value=entry.date short=true %}</h3>
+      {% assign previous_month = period %}
+    {% endif %}
+    <article>
+      <h4><a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a></h4>
+      <p>{{ entry.excerpt | default: entry.content | markdownify | strip_html | normalize_whitespace | truncate: 200 | escape_once }}</p>
+    </article>
+  {% endfor %}
+</div>
+{% if paginator.total_pages > 1 %}
+<nav aria-label="Pagination">
+  {% if paginator.previous_page_path %}<a rel="prev" href="{{ paginator.previous_page_path | relative_url }}">{{ labels[4] }}</a>{% endif %}
+  {{ paginator.page }} / {{ paginator.total_pages }}
+  {% if paginator.next_page_path %}<a rel="next" href="{{ paginator.next_page_path | relative_url }}">{{ labels[5] }}</a>{% endif %}
+</nav>
+{% endif %}

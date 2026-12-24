@@ -1,0 +1,16 @@
+{%- assign index = include.value | date: '%m' | minus: 1 -%}
+{%- assign month = months[index] -%}
+{%- assign year = include.value | date: '%Y' -%}
+{%- assign day = include.value | date: '%d' | plus: 0 -%}
+{%- case lang -%}
+{%- when 'zh-CN', 'zh' -%}
+  {{ year }}年{{ month }}{% unless include.short %}{{ day }}日{% endunless %}
+{%- when 'es' -%}
+  {% unless include.short %}{{ day }} de {% endunless %}{{ month }} de {{ year }}
+{%- when 'de' -%}
+  {% unless include.short %}{{ day }}. {% endunless %}{{ month }} {{ year }}
+{%- when 'uk' -%}
+  {% unless include.short %}{% assign forms = 'січня лютого березня квітня травня червня липня серпня вересня жовтня листопада грудня' | split: ' ' %}{{ day }} {% assign month = forms[index] %}{% endunless %}{{ month }} {{ year }}
+{%- else -%}
+  {{ month }} {% unless include.short %}{{ day }}, {% endunless %}{{ year }}
+{%- endcase -%}
