@@ -7,8 +7,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if page.title != site.title %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
-  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <title>{% if page.title and page.title != site.title %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
+  {% assign description = page.description | default: site.description %}
+  {% if page.layout == 'article' %}
+    {% assign description = page.excerpt | default: page.description | default: page.content | markdownify | strip_html | normalize_whitespace | truncate: 200 %}
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="{{ page.title | escape }}">
+    <meta property="og:description" content="{{ description | escape }}">
+    <meta property="og:url" content="{{ page.url | absolute_url }}">
+  {% endif %}
+  <meta name="description" content="{{ description | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  {% if site.feed.path or site.plugins contains 'jekyll-feed' %}
+    {% assign feed_path = site.feed.path | default: '/feed.xml' %}
+    <link rel="alternate" type="application/atom+xml" href="{{ feed_path | relative_url }}">
+  {% endif %}
   <link rel="stylesheet" href="{{ '/assets/bmtheme.css' | relative_url }}">
   <link rel="icon" href="{{ site.logo | relative_url }}">
   {% include mycount.html %}
@@ -23,22 +36,22 @@
         {{ site.subtitle | escape }}
       </span>
     </a>
-    {% if site.multilingual.enabled and page.translation_key %}
-      {% assign versions = site.pages | where: 'translation_key', page.translation_key | sort: 'lang' %}
-      {% if versions.size > 1 %}
-      <nav aria-label="Language">
-        {% for version in versions %}
-        <a href="{{ version.url | relative_url }}" lang="{{ version.lang }}" hreflang="{{ version.lang }}"
-           {% if page.url == version.url %}aria-current="page"{% endif %}>{{ version.language_name | escape }}</a>
-        {% endfor %}
+    {% assign menu = site.masthead[lang] | default: site.data.navigation.main %}
+    {% if menu %}
+      <nav aria-label="Menu">
+        {% for item in menu %}<a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a>{% endfor %}
       </nav>
-      {% endif %}
+    {% endif %}
+    {% if site.multilingual.enabled and page.translation_key %}
+      {% include languages.html %}
     {% endif %}
   </header>
 
   <div class="columns">
     <main id="content">
-      <h1{% if page.title == site.title %} class="visually-hidden"{% endif %}>{{ page.title | escape }}</h1>
+      {% assign heading = page.title | default: site.title %}
+      <h1{% if heading == site.title and page.layout != 'article' %} class="visually-hidden"{% endif %}>{{ heading | escape }}</h1>
+      {% unless page.layout == 'article' %}{% include toc.html %}{% endunless %}
       {{ content }}
     </main>
     <aside>
@@ -54,6 +67,6 @@
     </aside>
   </div>
 
-  <footer>© {{ site.time | date: '%Y' }} <a href="{{ home | relative_url }}">{{ site.title | escape }}</a></footer>
+  <footer>© {{ site.time | date: '%Y' }} <a href="{{ home | relative_url }}">{{ site.title | escape }}</a>{% if feed_path %} · <a href="{{ feed_path | relative_url }}">Atom</a>{% endif %}</footer>
 </body>
 </html>

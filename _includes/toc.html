@@ -1,0 +1,5 @@
+{% if page.toc %}
+  {% include locale.html %}
+  <nav id="toc" aria-label="{{ labels[8] }}" hidden></nav>
+  <script defer src="{{ '/assets/js/toc.js' | relative_url }}"></script>
+{% endif %}

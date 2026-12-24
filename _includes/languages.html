@@ -1,0 +1,16 @@
+{% assign versions = site.pages | concat: site.posts | where: 'translation_key', page.translation_key %}
+{% assign visible = versions | where_exp: 'v', 'v.hidden != true' | where_exp: 'v', 'v.published != false' %}
+{% comment %}Pagination creates several copies of the home page with the same key.{% endcomment %}
+{% assign languages = visible | sort: 'url' | group_by_exp: 'v', "v.lang | default: 'en'" | sort: 'name' %}
+{% if languages.size > 1 %}
+  <nav aria-label="Language">
+    {% for language in languages %}
+      {% assign version = language.items | first %}
+      {% if language.name == lang %}{% assign version = page %}{% endif %}
+      <a href="{{ version.url | relative_url }}" lang="{{ language.name | escape }}"
+         hreflang="{{ language.name | escape }}"{% if language.name == lang %} aria-current="page"{% endif %}>
+        {{ version.language_name | default: language.name | escape }}
+      </a>
+    {% endfor %}
+  </nav>
+{% endif %}

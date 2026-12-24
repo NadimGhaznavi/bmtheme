@@ -117,3 +117,38 @@ blockquote { margin-inline: 0; padding-left: 1rem; border-left: 3px solid var(--
   aside { margin-top: 2rem; }
   aside ul { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
 }
+
+nav { flex-wrap: wrap; }
+nav[hidden] { display: none; }
+.recent { display: grid; gap: 1rem 2rem; }
+@media (min-width: 64rem) {
+  .recent { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.month {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--silver);
+  text-align: center;
+}
+.month::before, .month::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid #686b70;
+}
+.recent h4 { font-size: 1.2rem; margin: 0; }
+.recent p { margin: .4rem 0; }
+.published, .chips small { color: var(--silver); }
+.chips { display: flex; flex-wrap: wrap; gap: .55rem; margin-block: 1rem; }
+.chips a {
+  max-width: 100%;
+  border: 1px solid #686b70;
+  border-radius: 1rem;
+  padding: .15rem .7rem;
+  text-decoration: none;
+  font-size: .9rem;
+  background: #171a21;
+}
+.chips a:hover, .chips a:focus-visible { border-color: var(--orange); background: #332314; }
+.articles { justify-content: space-between; margin-block: 1.5rem; padding: 0; }

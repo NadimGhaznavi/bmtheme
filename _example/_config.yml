@@ -1,0 +1,22 @@
+title: Field notes
+url: https://example.org
+baseurl: /notes
+logo: /assets/ridge.png
+plugins: [jekyll-feed]
+multilingual:
+  enabled: true
+author:
+  name: Alex
+  translations:
+    es:
+      home: /es/
+defaults:
+  - scope:
+      type: posts
+      path: ""
+    values:
+      layout: article
+      lang: en
+      language_name: English
+      share: true
+      related: true
